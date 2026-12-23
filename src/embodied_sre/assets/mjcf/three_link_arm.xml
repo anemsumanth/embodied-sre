@@ -1,0 +1,52 @@
+
+<mujoco model="three_link_arm">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.002" gravity="0 0 -9.81"/>
+
+  <visual>
+    <headlight ambient="0.4 0.4 0.4" diffuse="0.8 0.8 0.8" specular="0.1 0.1 0.1"/>
+  </visual>
+
+  <asset>
+    <texture name="grid" type="2d" builtin="checker" width="512" height="512" rgb1="0.2 0.2 0.2" rgb2="0.3 0.3 0.3"/>
+    <material name="grid" texture="grid" texrepeat="5 5" reflectance="0.1"/>
+  </asset>
+
+  <worldbody>
+    <light pos="0 0 3" dir="0 0 -1" diffuse="1 1 1"/>
+    <geom name="floor" type="plane" size="2 2 0.1" material="grid"/>
+
+    <!-- Link 0: Rigid base fixed to the world -->
+    <body name="link0" pos="0 0 0">
+      <geom name="base_plate" type="cylinder" fromto="0 0 0 0 0 0.08" size="0.14" rgba="0.25 0.25 0.28 1"/>
+      <geom name="link0_column" type="cylinder" fromto="0 0 0.08 0 0 0.35" size="0.08" rgba="0.35 0.35 0.4 1"/>
+
+      <!-- Link 1: Rotates horizontally around Z-axis (waist / base yaw) -->
+      <body name="link1" pos="0 0 0.35">
+        <joint name="joint1_waist" type="hinge" axis="0 0 1" damping="0.2"/>
+        <geom name="waist_hub" type="cylinder" fromto="0 0 0 0 0 0.12" size="0.065" mass="1.5" rgba="0.15 0.55 0.9 1"/>
+
+        <!-- Link 2: Upper arm extending along +X, pitches around Y-axis -->
+        <body name="link2" pos="0 0 0.12">
+          <joint name="joint2_shoulder" type="hinge" axis="0 1 0" damping="0.15"/>
+          <geom name="shoulder_hub" type="cylinder" size="0.05 0.045" euler="1.5708 0 0" rgba="0.2 0.2 0.25 1"/>
+          <geom name="link2_geom" type="capsule" fromto="0 0 0 0.45 0 0" size="0.032" mass="1.0" rgba="0.95 0.45 0.15 1"/>
+
+          <!-- Link 3: Forearm extending along +X, pitches around Y-axis -->
+          <body name="link3" pos="0.45 0 0">
+            <joint name="joint3_elbow" type="hinge" axis="0 1 0" damping="0.1"/>
+            <geom name="elbow_hub" type="cylinder" size="0.04 0.035" euler="1.5708 0 0" rgba="0.2 0.2 0.25 1"/>
+            <geom name="link3_geom" type="capsule" fromto="0 0 0 0.35 0 0" size="0.025" mass="0.7" rgba="0.2 0.8 0.45 1"/>
+            <site name="end_effector" pos="0.35 0 0" size="0.03" rgba="1 0.85 0.1 1"/>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+
+  <actuator>
+    <motor name="waist_motor" joint="joint1_waist" ctrlrange="-40 40" ctrllimited="true"/>
+    <motor name="shoulder_motor" joint="joint2_shoulder" ctrlrange="-35 35" ctrllimited="true"/>
+    <motor name="elbow_motor" joint="joint3_elbow" ctrlrange="-20 20" ctrllimited="true"/>
+  </actuator>
+</mujoco>
