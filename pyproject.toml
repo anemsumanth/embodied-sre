@@ -1,0 +1,15 @@
+[project]
+name = "embodied-sre"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "mujoco>=4.2.0",
+    "networkx>=3.7",
+    "numpy>=2.5.5",
+    "opentelemetry-api>=1.46.2",
+    "opentelemetry-sdk>=1.46.2",
+    "pydantic>=2.14.4",
+    "pyyaml>=6.0.5",
+]
